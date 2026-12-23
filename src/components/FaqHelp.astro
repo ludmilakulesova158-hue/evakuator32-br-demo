@@ -7,11 +7,19 @@ const fmt = (s: string) => s.replace(/(\d)\s+(\d{3})/g, '$1\u00a0$2').replace(/\
     <div class="faq-help">
       <div class="faq-help__aside">
         <h2 class="section__title faq-help__title">Частые вопросы</h2>
-        <svg class="faq-help__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-          <path d="M12 17h.01"></path>
-        </svg>
+
+        <div class="faq-help__art" aria-hidden="true">
+          <span class="faq-bubble faq-bubble--ghost"></span>
+          <span class="faq-bubble faq-bubble--q">
+            <svg viewBox="0 0 48 56" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12 17c0-6.8 5-11 12-11s12 4.2 12 11c0 6.6-8.3 8.8-11 12.6"></path>
+              <circle cx="24.8" cy="44.5" r="2.9" fill="#fff" stroke="none"></circle>
+            </svg>
+          </span>
+          <span class="faq-bubble faq-bubble--typing">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
       </div>
 
       <div class="faq-list">
