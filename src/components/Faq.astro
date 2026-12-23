@@ -1,5 +1,6 @@
 ---
 import { faq } from '../data/home';
+const fmt = (s: string) => s.replace(/(\d)\s+(\d{3})/g, '$1\u00a0$2').replace(/\s+₽/g, '\u00a0₽');
 ---
 <section class="section" id="faq">
   <div class="container">
@@ -10,8 +11,8 @@ import { faq } from '../data/home';
     <div class="faq">
       {faq.map((item) => (
         <details>
-          <summary>{item.q}</summary>
-          <div class="faq__a">{item.a}</div>
+          <summary>{fmt(item.q)}</summary>
+          <div class="faq__a">{fmt(item.a)}</div>
         </details>
       ))}
     </div>

@@ -1,14 +1,15 @@
 ---
 import { DEMO } from '../data/site';
-import { PRICE_OPTIONS, GEO_OPTIONS, variantHref } from '../data/variants';
-import type { PriceVariant, GeoVariant } from '../data/variants';
+import { PRICE_OPTIONS, GEO_OPTIONS, FAQ_OPTIONS, variantHref } from '../data/variants';
+import type { PriceVariant, GeoVariant, FaqVariant } from '../data/variants';
 
 interface Props {
   price: PriceVariant;
   geo: GeoVariant;
+  faq: FaqVariant;
 }
 
-const { price, geo } = Astro.props;
+const { price, geo, faq } = Astro.props;
 ---
 
 {DEMO && (
@@ -16,13 +17,19 @@ const { price, geo } = Astro.props;
     <div class="compare-bar__row">
       <span class="compare-bar__label">Блок цен:</span>
       {PRICE_OPTIONS.map((opt) => (
-        <a class:list={[{ 'is-active': opt.key === price }]} href={variantHref(opt.key, geo)} aria-current={opt.key === price ? 'page' : undefined}>{opt.label}</a>
+        <a class:list={[{ 'is-active': opt.key === price }]} href={variantHref(opt.key, geo, faq)} aria-current={opt.key === price ? 'page' : undefined}>{opt.label}</a>
       ))}
     </div>
     <div class="compare-bar__row">
       <span class="compare-bar__label">Брянск и область:</span>
       {GEO_OPTIONS.map((opt) => (
-        <a class:list={[{ 'is-active': opt.key === geo }]} href={variantHref(price, opt.key)} aria-current={opt.key === geo ? 'page' : undefined}>{opt.label}</a>
+        <a class:list={[{ 'is-active': opt.key === geo }]} href={variantHref(price, opt.key, faq)} aria-current={opt.key === geo ? 'page' : undefined}>{opt.label}</a>
+      ))}
+    </div>
+    <div class="compare-bar__row">
+      <span class="compare-bar__label">Частые вопросы:</span>
+      {FAQ_OPTIONS.map((opt) => (
+        <a class:list={[{ 'is-active': opt.key === faq }]} href={variantHref(price, geo, opt.key)} aria-current={opt.key === faq ? 'page' : undefined}>{opt.label}</a>
       ))}
     </div>
   </nav>

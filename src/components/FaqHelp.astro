@@ -1,0 +1,31 @@
+---
+import { faq } from '../data/home';
+const fmt = (s: string) => s.replace(/(\d)\s+(\d{3})/g, '$1\u00a0$2').replace(/\s+₽/g, '\u00a0₽');
+---
+<section class="section faq-help-section" id="faq">
+  <div class="container">
+    <div class="faq-help">
+      <div class="faq-help__aside">
+        <h2 class="section__title faq-help__title">Частые вопросы</h2>
+        <svg class="faq-help__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+      </div>
+
+      <div class="faq-list">
+        {faq.map((item, i) => (
+          <details class="faq-item" name="faq" open={i === 0}>
+            <summary>
+              <span class="faq-item__n" aria-hidden="true"></span>
+              <span class="faq-item__q">{fmt(item.q)}</span>
+              <span class="faq-item__ico" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">{fmt(item.a)}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

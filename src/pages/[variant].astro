@@ -3,13 +3,13 @@ import Home from '../components/Home.astro';
 import { VARIANTS, variantHref } from '../data/variants';
 
 export function getStaticPaths() {
-  return VARIANTS.map(({ price, geo }) => ({
-    params: { variant: variantHref(price, geo).replace(/^\/|\/$/g, '') },
-    props: { price, geo },
+  return VARIANTS.map(({ price, geo, faq }) => ({
+    params: { variant: variantHref(price, geo, faq).replace(/^\/|\/$/g, '') },
+    props: { price, geo, faq },
   }));
 }
 
-const { price, geo } = Astro.props;
+const { price, geo, faq } = Astro.props;
 ---
 
-<Home price={price} geo={geo} />
+<Home price={price} geo={geo} faq={faq} />
