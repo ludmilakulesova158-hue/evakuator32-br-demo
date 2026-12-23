@@ -1,6 +1,6 @@
 ---
 import { districts } from '../data/home';
-import { MAP_VIEW, MAP_OUTLINE, MAP_EXCLAVE, MAP_HUB, MAP_CITIES } from '../data/geoMap';
+import { MAP_VIEW, MAP_OUTLINE, MAP_HUB, MAP_CITIES } from '../data/geoMap';
 import Icon from './Icon.astro';
 ---
 
@@ -20,12 +20,10 @@ import Icon from './Icon.astro';
                 <path class="geo-map__grid-line" d="M 40 0 H 0 V 40" fill="none" />
               </pattern>
               <path id="geoOutline" d={MAP_OUTLINE} />
-              <path id="geoExclave" d={MAP_EXCLAVE} />
             </defs>
             <rect width={MAP_VIEW.w} height={MAP_VIEW.h} fill="url(#geoGrid)" />
             <use class="geo-map__shadow" href="#geoOutline" transform="translate(5 6)" />
             <use class="geo-map__outline" href="#geoOutline" />
-            <use class="geo-map__outline" href="#geoExclave" />
             <g class="geo-map__routes">
               {MAP_CITIES.map((d) => (
                 <path class="geo-map__line" data-geo-line={d.id} d={d.route} />
@@ -47,7 +45,6 @@ import Icon from './Icon.astro';
           </svg>
           <div class="geo-map__tip" data-geo-tip aria-hidden="true" hidden></div>
         </div>
-        <span class="geo-map__credit">© OpenStreetMap contributors</span>
       </div>
 
       <div class="geo-map__lists">
