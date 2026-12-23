@@ -1,0 +1,26 @@
+---
+import { priceExtras } from '../data/home';
+import Icon from './Icon.astro';
+---
+<div class="rest rest--tablo">
+  <h3 class="rest__title">Дополнительные услуги</h3>
+
+  <ul class="ledger">
+    {priceExtras.map((item) => (
+      <li class="ledger__row">
+        <span class="ledger__name">{item.href ? <a href={item.href}>{item.name}</a> : item.name}</span>
+        <span class="ledger__dots" aria-hidden="true"></span>
+        <b class="ledger__val">{item.value}</b>
+      </li>
+    ))}
+  </ul>
+
+  <div class="suv suv--line">
+    <h3 class="suv__title">Внедорожники и кроссоверы — <span class="suv__price">от 4 000 ₽</span></h3>
+    <p class="suv__note">Полная погрузка на платформу, без буксировки на тросе. <a class="link" href="/uslugi/evakuator-vnedorozhnik/">Подробнее об эвакуации внедорожников&nbsp;→</a></p>
+  </div>
+
+  <div class="rest__more">
+    <a class="more-link" href="/ceny/">Все цены и допуслуги <Icon name="arrow" size={17} /></a>
+  </div>
+</div>

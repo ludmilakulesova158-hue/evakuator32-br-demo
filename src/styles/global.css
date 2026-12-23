@@ -1284,6 +1284,236 @@ body.menu-open {
   }
 }
 
+/* ---------- Price extras & SUV: варианты оформления ---------- */
+.rest {
+  margin-top: clamp(30px, 3.6vw, 44px);
+}
+
+.rest__title {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rest__title::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+.rest__more {
+  margin-top: clamp(20px, 2.4vw, 28px);
+}
+
+.ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ledger__name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ledger__name a {
+  text-decoration: none;
+}
+
+.ledger__name a:hover {
+  color: var(--red-700);
+}
+
+.ledger__dots {
+  flex: 1 1 24px;
+  min-width: 16px;
+  height: 0;
+  border-bottom: 2px dotted #c2c8ce;
+  transform: translateY(-4px);
+}
+
+.ledger__val {
+  flex: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Вариант A (Табло): ведомость на белом + строка-витрина внедорожников */
+.rest--tablo .ledger {
+  padding: 4px 0 2px;
+}
+
+.suv {
+  margin-top: clamp(22px, 2.8vw, 32px);
+}
+
+.suv__title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(21px, 2.3vw, 30px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.suv__price {
+  display: inline-block;
+  color: var(--red);
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.suv__note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.suv--line {
+  padding: clamp(20px, 2.4vw, 28px) 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Вариант B (Прайс-меню): доплаты на мягкой подложке + графитовая строка внедорожников */
+.rest-panel {
+  padding: clamp(20px, 2.4vw, 28px) clamp(18px, 2.4vw, 30px);
+  border-radius: 20px;
+  background: var(--bg-soft);
+}
+
+.rest-panel .rest__title {
+  margin-bottom: 4px;
+}
+
+.rest--menu .ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4vw, 56px);
+}
+
+.rest--menu .ledger__val {
+  color: var(--red);
+  font-size: 21px;
+}
+
+.rest--menu .suv {
+  margin-top: clamp(14px, 1.8vw, 20px);
+}
+
+.suv--dark {
+  padding: clamp(22px, 2.4vw, 28px) clamp(18px, 2.4vw, 30px);
+  border-radius: 20px;
+  background: var(--graphite);
+}
+
+.suv--dark .suv__title {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(20px, 1.9vw, 26px);
+}
+
+.suv--dark .suv__price {
+  color: #ff5a66;
+  font-size: clamp(28px, 2.9vw, 38px);
+}
+
+.suv--dark .suv__note {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+}
+
+.suv--dark .suv__note a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 3px;
+}
+
+.suv--dark .suv__note a:hover {
+  text-decoration-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .rest--menu .ledger {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .rest--menu .ledger__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding: 10px 0;
+    font-size: 15.5px;
+  }
+
+  .rest--menu .ledger__dots {
+    display: none;
+  }
+
+  .rest--menu .ledger__val {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ledger__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding: 10px 0;
+    font-size: 15.5px;
+  }
+
+  .ledger__dots {
+    display: none;
+  }
+
+  .ledger__val {
+    font-size: 19px;
+  }
+
+  .suv__title,
+  .suv--dark .suv__title {
+    font-size: 20px;
+  }
+
+  .suv__price,
+  .suv--dark .suv__price {
+    font-size: 27px;
+  }
+}
+
 /* ---------- Compare bar (только демо) ---------- */
 .compare-bar {
   display: flex;
