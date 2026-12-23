@@ -1,0 +1,38 @@
+---
+import { features } from '../data/home';
+---
+<section class="section section--dark guarantees-ticket-section">
+  <div class="container">
+    <div class="guarantees-ticket__head">
+      <h2 class="section__title">Гарантируем качественное обслуживание и безопасность перевозки</h2>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket__top">
+        <span class="ticket__tick" aria-hidden="true"></span>
+        <svg class="ticket__stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"></circle>
+          <circle cx="60" cy="60" r="43" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <text x="60" y="61" text-anchor="middle" dominant-baseline="central" font-size="27" fill="currentColor">24/7</text>
+        </svg>
+      </div>
+
+      <div class="ticket__list">
+        {features.map((f) => (
+          <div class="t-row">
+            <span class="t-row__ico">
+              <picture>
+                <source type="image/webp" srcset={`/images/icons/opt/${f.icon}-192.webp 192w`} sizes="28px" />
+                <img src={`/images/icons/${f.icon}.png`} alt="" width="256" height="256" loading="lazy" decoding="async" />
+              </picture>
+            </span>
+            <div>
+              <div class="t-row__t">{f.title}</div>
+              <p class="t-row__d">{f.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

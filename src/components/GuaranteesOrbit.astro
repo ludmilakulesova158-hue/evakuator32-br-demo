@@ -1,0 +1,44 @@
+---
+import { features } from '../data/home';
+---
+<section class="section section--dark guarantees-orbit-section">
+  <div class="container">
+    <div class="guarantees-orbit">
+      <div class="guarantees-orbit__aside">
+        <h2 class="section__title">Гарантируем качественное обслуживание и безопасность перевозки</h2>
+
+        <div class="orbit" aria-hidden="true">
+          <svg class="orbit__svg" viewBox="0 0 240 240" focusable="false">
+            <g class="orbit__spin">
+              <circle class="orbit__ring" cx="120" cy="120" r="94"></circle>
+            </g>
+            <circle class="orbit__inner" cx="120" cy="120" r="62"></circle>
+            <circle class="orbit__node" cx="120" cy="26" r="7"></circle>
+            <circle class="orbit__node orbit__node--accent" cx="214" cy="120" r="9"></circle>
+            <circle class="orbit__node" cx="120" cy="214" r="7"></circle>
+            <circle class="orbit__node" cx="26" cy="120" r="7"></circle>
+            <circle class="orbit__pulse" cx="120" cy="120" r="14"></circle>
+            <circle class="orbit__core" cx="120" cy="120" r="7"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="guarantees-orbit__list">
+        {features.map((f) => (
+          <div class="g-row">
+            <span class="g-row__ico">
+              <picture>
+                <source type="image/webp" srcset={`/images/icons/opt/${f.icon}-192.webp 192w`} sizes="32px" />
+                <img src={`/images/icons/${f.icon}.png`} alt="" width="256" height="256" loading="lazy" decoding="async" />
+              </picture>
+            </span>
+            <div>
+              <div class="g-row__t">{f.title}</div>
+              <p class="g-row__d">{f.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

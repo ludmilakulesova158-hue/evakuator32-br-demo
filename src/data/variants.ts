@@ -1,6 +1,13 @@
 export type PriceVariant = 'board' | 'tablo' | 'menu';
 export type GeoVariant = 'board' | 'map' | 'grid';
 export type FaqVariant = 'board' | 'help' | 'grid';
+export type GuaranteeVariant = 'board' | 'orbit' | 'ticket';
+
+export const GUARANTEE_OPTIONS: { key: GuaranteeVariant; label: string; href: string }[] = [
+  { key: 'board', label: 'Как сейчас', href: '/' },
+  { key: 'orbit', label: 'Пульт', href: '/gar-a/' },
+  { key: 'ticket', label: 'Талон', href: '/gar-b/' },
+];
 
 export const PRICE_OPTIONS: { key: PriceVariant; label: string }[] = [
   { key: 'board', label: 'Как сейчас' },

@@ -1,15 +1,16 @@
 ---
 import { DEMO } from '../data/site';
-import { PRICE_OPTIONS, GEO_OPTIONS, FAQ_OPTIONS, variantHref } from '../data/variants';
-import type { PriceVariant, GeoVariant, FaqVariant } from '../data/variants';
+import { PRICE_OPTIONS, GEO_OPTIONS, FAQ_OPTIONS, GUARANTEE_OPTIONS, variantHref } from '../data/variants';
+import type { PriceVariant, GeoVariant, FaqVariant, GuaranteeVariant } from '../data/variants';
 
 interface Props {
   price: PriceVariant;
   geo: GeoVariant;
   faq: FaqVariant;
+  guarantees?: GuaranteeVariant;
 }
 
-const { price, geo, faq } = Astro.props;
+const { price, geo, faq, guarantees } = Astro.props;
 ---
 
 {DEMO && (
@@ -32,5 +33,13 @@ const { price, geo, faq } = Astro.props;
         <a class:list={[{ 'is-active': opt.key === faq }]} href={variantHref(price, geo, opt.key)} aria-current={opt.key === faq ? 'page' : undefined}>{opt.label}</a>
       ))}
     </div>
+    {guarantees && (
+      <div class="compare-bar__row">
+        <span class="compare-bar__label">Гарантии:</span>
+        {GUARANTEE_OPTIONS.map((opt) => (
+          <a class:list={[{ 'is-active': opt.key === guarantees }]} href={opt.href} aria-current={opt.key === guarantees ? 'page' : undefined}>{opt.label}</a>
+        ))}
+      </div>
+    )}
   </nav>
 )}

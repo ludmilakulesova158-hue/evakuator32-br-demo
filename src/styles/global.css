@@ -2316,6 +2316,357 @@ body.menu-open {
   }
 }
 
+/* ---------- Guarantees variant A: «Пульт» ---------- */
+.guarantees-orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.guarantees-orbit__aside {
+  min-width: 0;
+}
+
+.guarantees-orbit__aside .section__title {
+  max-width: 17ch;
+  margin: 0 0 clamp(24px, 3vw, 38px);
+}
+
+.orbit {
+  width: clamp(176px, 17vw, 232px);
+}
+
+.orbit__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit__spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 46s linear infinite;
+}
+
+.orbit__ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.orbit__inner {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+}
+
+.orbit__node {
+  fill: var(--graphite);
+  stroke: rgba(255, 255, 255, 0.78);
+  stroke-width: 2.4;
+}
+
+.orbit__node--accent {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.orbit__pulse {
+  fill: var(--red);
+  opacity: 0.24;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitPulse 3.2s ease-in-out infinite;
+}
+
+.orbit__core {
+  fill: var(--red);
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.28;
+  }
+
+  60% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.guarantees-orbit__list {
+  min-width: 0;
+}
+
+.g-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px 18px;
+  align-items: start;
+  margin: 0 -16px;
+  padding: 20px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.g-row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.g-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.g-row__ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  transition: border-color 0.2s ease;
+}
+
+.g-row__ico img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.g-row:hover .g-row__ico {
+  border-color: var(--red);
+}
+
+.g-row:hover .g-row__ico img {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.g-row__t {
+  margin: 2px 0 4px;
+  color: #fff;
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.g-row__d {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .guarantees-orbit {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .guarantees-orbit__aside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .guarantees-orbit__aside .section__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  .orbit {
+    flex: none;
+    width: 104px;
+  }
+}
+
+@media (max-width: 420px) {
+  .orbit {
+    width: 84px;
+  }
+
+  .g-row {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 12px;
+    margin: 0 -12px;
+    padding: 16px 12px;
+  }
+
+  .g-row__ico {
+    width: 46px;
+    height: 46px;
+  }
+
+  .g-row__ico img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .g-row__t {
+    font-size: 18px;
+  }
+
+  .g-row__d {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Guarantees variant B: «Гарантийный талон» ---------- */
+.guarantees-ticket__head .section__title {
+  max-width: 22ch;
+  margin: 0 0 clamp(26px, 3.2vw, 40px);
+}
+
+.ticket {
+  padding: clamp(20px, 2.8vw, 34px) clamp(20px, 3vw, 38px) clamp(8px, 1.2vw, 14px);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.ticket__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.ticket__tick {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--red);
+}
+
+.ticket__stamp {
+  display: block;
+  flex: none;
+  width: clamp(72px, 7.4vw, 96px);
+  height: auto;
+  color: var(--red);
+  transform: rotate(-9deg);
+}
+
+.ticket__stamp text {
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.t-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 6px 16px;
+  align-items: start;
+  margin: 0 -12px;
+  padding: 16px 12px;
+  border-top: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  transition: background-color 0.16s ease;
+}
+
+.t-row__ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.t-row__ico img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transition: filter 0.18s ease;
+}
+
+.t-row__t {
+  margin: 2px 0 3px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.5vw, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.t-row__d {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.48;
+}
+
+.t-row:hover {
+  background: var(--bg-soft);
+}
+
+.t-row:hover .t-row__ico {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.t-row:hover .t-row__ico img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 560px) {
+  .ticket {
+    padding: 18px 16px 8px;
+    border-radius: 16px;
+  }
+
+  .ticket__stamp {
+    width: 68px;
+  }
+
+  .t-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0 -8px;
+    padding: 14px 8px;
+  }
+
+  .t-row__ico {
+    width: 42px;
+    height: 42px;
+  }
+
+  .t-row__ico img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .t-row__t {
+    font-size: 17.5px;
+  }
+
+  .t-row__d {
+    font-size: 15px;
+  }
+}
+
 /* ---------- Compare bar (только демо) ---------- */
 .compare-bar {
   display: flex;
@@ -3814,8 +4165,19 @@ body.menu-open {
 
   .geo-map__hub-pulse,
   .geo-map__line.is-active,
-  .faq-bubble {
+  .faq-bubble,
+  .orbit__spin,
+  .orbit__pulse {
     animation: none;
+  }
+
+  .g-row,
+  .g-row__ico,
+  .g-row__ico img,
+  .t-row,
+  .t-row__ico,
+  .t-row__ico img {
+    transition: none;
   }
 
   .faq-item,

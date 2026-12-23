@@ -8,6 +8,8 @@ import PricesMenu from './PricesMenu.astro';
 import Services from './Services.astro';
 import Evacuate from './Evacuate.astro';
 import Guarantees from './Guarantees.astro';
+import GuaranteesOrbit from './GuaranteesOrbit.astro';
+import GuaranteesTicket from './GuaranteesTicket.astro';
 import Geography from './Geography.astro';
 import GeographyMap from './GeographyMap.astro';
 import GeographyGrid from './GeographyGrid.astro';
@@ -21,29 +23,38 @@ import Order from './Order.astro';
 import Reviews from './Reviews.astro';
 import Footer from './Footer.astro';
 import CompareBar from './CompareBar.astro';
-import type { PriceVariant, GeoVariant, FaqVariant } from '../data/variants';
+import type { PriceVariant, GeoVariant, FaqVariant, GuaranteeVariant } from '../data/variants';
 
 interface Props {
   price?: PriceVariant;
   geo?: GeoVariant;
   faq?: FaqVariant;
+  guarantees?: GuaranteeVariant;
+  compareGuarantees?: boolean;
 }
 
-const { price = 'board', geo = 'board', faq = 'board' } = Astro.props;
+const {
+  price = 'board',
+  geo = 'board',
+  faq = 'board',
+  guarantees = 'board',
+  compareGuarantees = false,
+} = Astro.props;
 const PriceBlock = price === 'tablo' ? PricesTableau : price === 'menu' ? PricesMenu : Prices;
+const GuaranteeBlock = guarantees === 'orbit' ? GuaranteesOrbit : guarantees === 'ticket' ? GuaranteesTicket : Guarantees;
 const GeoBlock = geo === 'map' ? GeographyMap : geo === 'grid' ? GeographyGrid : Geography;
 const FaqBlock = faq === 'help' ? FaqHelp : faq === 'grid' ? FaqGrid : Faq;
 ---
 
 <Layout>
-  <CompareBar price={price} geo={geo} faq={faq} />
+  <CompareBar price={price} geo={geo} faq={faq} guarantees={compareGuarantees ? guarantees : undefined} />
   <Header />
   <main id="main">
     <Hero />
     <PriceBlock />
     <Services />
     <Evacuate />
-    <Guarantees />
+    <GuaranteeBlock />
     <GeoBlock />
     <Complex />
     <WorksGallery />
