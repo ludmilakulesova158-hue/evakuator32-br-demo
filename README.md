@@ -3,6 +3,11 @@
 Копия главной страницы [evakuator32-br.ru](https://evakuator32-br.ru/) с обновлённым дизайном («диспетчерская»: белый лист, графит, сигнальный красный, без голубых плашек и жёстких теней).
 
 - **Демо:** https://ludmilakulesova158-hue.github.io/evakuator32-br-demo/
+- **Варианты блока цен для сравнения:**
+  - как сейчас — https://ludmilakulesova158-hue.github.io/evakuator32-br-demo/
+  - «Табло» (графитовая панель) — https://ludmilakulesova158-hue.github.io/evakuator32-br-demo/ceny-a/
+  - «Прайс-меню» (крупные красные цифры) — https://ludmilakulesova158-hue.github.io/evakuator32-br-demo/ceny-b/
+  - переключатель между тремя вариантами — узкая полоса сверху страницы (только в демо, при `PUBLIC_DEMO=false` не выводится).
 - **Репозиторий:** https://github.com/ludmilakulesova158-hue/evakuator32-br-demo
   - ветка `main` — исходники (этот проект);
   - ветка `gh-pages` — собранный статический сайт (из неё работает GitHub Pages).
@@ -31,7 +36,7 @@
 
 - Убраны голубые заливки `#e5eef3` и жёсткая тень `3px 3px 0` у всех блоков.
 - Поверхности: белый фон, мягкий `#f4f5f7` как фон секций, одна графитовая секция «Гарантируем…», подвал графитовый. Тени — только у всплывающего skip-link.
-- Цены — «прайс-борд»: строки с волосяными разделителями, крупная красная цифра (`tabular-nums`), на мобильном цена встаёт в строку с названием.
+- Цены — «прайс-борд»: строки с волосяными разделителями, крупная красная цифра (`tabular-nums`), на мобильном цена встаёт в строку с названием. Дополнительно собраны два альтернативных варианта блока цен: «Табло» (графитовая панель с 4 колонками, `ceny-a`) и «Прайс-меню» (4 колонки на белом с крупными красными цифрами, `ceny-b`). Тексты во всех трёх вариантах одинаковые.
 - Услуги — фото-плитки без обёрток; «Что эвакуируем» — 5 колонок с тонкими линиями; «Как мы работаем» — маршрут с пунктирной линией и красными точками.
 - Калькулятор: вместо нативного `<select>` — 4 видимых варианта-чипа (радиокнопки, длинные подписи не обрезаются), кастомный красный range, крупная цена.
 - Форма: белая панель с тонкой рамкой, поля 48 px, чекбокс согласия 18 px.
@@ -54,11 +59,15 @@ src/
   data/schema.ts         JSON-LD боевого сайта (шаблон с __SITE__)
   data/site.ts           расчёт URL из SITE_URL/SITE_BASE, DEMO-флаг
   layouts/Layout.astro   <head>: мета, JSON-LD, шрифты
-  pages/index.astro      порядок секций
+  pages/index.astro      главная (вариант «как сейчас», price="board")
+  pages/ceny-a.astro     главная с блоком цен «Табло» (price="tablo")
+  pages/ceny-b.astro     главная с блоком цен «Прайс-меню» (price="menu")
   pages/404.astro        заглушка для ещё не перенесённых разделов
-  components/            Header, Hero, Prices, Services, Evacuate, Guarantees,
-                         Geography, Complex, WorksGallery, Steps, Faq, Order,
-                         Reviews, Footer, Icon
+  components/            Home (общий каркас главной), Header, Hero,
+                         Prices / PricesTableau / PricesMenu / PriceRest,
+                         Services, Evacuate, Guarantees, Geography, Complex,
+                         WorksGallery, Steps, Faq, Order, Reviews, Footer,
+                         Icon, CompareBar (демо-переключатель вариантов цен)
   styles/global.css      все токены и стили
 scripts/
   fix-base.mjs           префиксует base у href/src/srcset в HTML
@@ -88,7 +97,7 @@ node scripts/check-dist.mjs
    $env:PUBLIC_DEMO='false'
    npm run build
    ```
-   При `PUBLIC_DEMO=false` подключаются `index, follow`, мета `yandex-verification`, ссылки на sitemap/rss; JSON-LD и canonical получают боевой домен. `public/robots.txt` с `Disallow: /` — демо-заглушка, на боевой не переносится (там свой robots.txt).
+   При `PUBLIC_DEMO=false` подключаются `index, follow`, мета `yandex-verification`, ссылки на sitemap/rss; JSON-LD и canonical получают боевой домен; полоса сравнения вариантов цен и страницы `/ceny-a/`, `/ceny-b/` в сборку не переносятся. `public/robots.txt` с `Disallow: /` — демо-заглушка, на боевой не переносится (там свой robots.txt). Для боевого достаточно выбрать один из компонентов цен (`Prices.astro`, `PricesTableau.astro` или `PricesMenu.astro`) и перенести его вместе с `PriceRest.astro` и соответствующими стилями из `global.css`.
 2. Внутренние ссылки в шаблонах уже корневые (`/uslugi/`, `/ceny/`…), их достаточно перенести в компоненты боевого проекта.
 3. Тексты, заголовки, alt и JSON-LD перенесены без изменений — SEO/GEO-ядро остаётся тем же. `global.css` и компоненты можно переносить по одному или целиком.
 4. Форму на боевом подключить к существующему обработчику (`/api/lead.php`): в демо-скрипте `Order.astro` оставить валидацию и заменить демо-сообщение на отправку.

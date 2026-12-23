@@ -1,6 +1,6 @@
 ---
-import { prices, priceExtras } from '../data/home';
-import Icon from './Icon.astro';
+import { prices } from '../data/home';
+import PriceRest from './PriceRest.astro';
 ---
 <section class="section" id="ceny">
   <div class="container">
@@ -19,23 +19,6 @@ import Icon from './Icon.astro';
       ))}
     </div>
 
-    <h3 class="subhead">Дополнительные услуги</h3>
-    <ul class="extras">
-      {priceExtras.map((item) => (
-        <li>
-          <span>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</span>
-          <b>{item.value}</b>
-        </li>
-      ))}
-    </ul>
-
-    <div class="price-aside">
-      <h3>Внедорожники и кроссоверы — от 4 000 ₽</h3>
-      <p>Полная погрузка на платформу, без буксировки на тросе. <a class="link" href="/uslugi/evakuator-vnedorozhnik/">Подробнее об эвакуации внедорожников&nbsp;→</a></p>
-    </div>
-
-    <div class="section__more">
-      <a class="more-link" href="/ceny/">Все цены и допуслуги <Icon name="arrow" size={17} /></a>
-    </div>
+    <PriceRest />
   </div>
 </section>

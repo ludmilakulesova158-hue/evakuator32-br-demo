@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Prices from './Prices.astro';
+import PricesTableau from './PricesTableau.astro';
+import PricesMenu from './PricesMenu.astro';
+import Services from './Services.astro';
+import Evacuate from './Evacuate.astro';
+import Guarantees from './Guarantees.astro';
+import Geography from './Geography.astro';
+import Complex from './Complex.astro';
+import WorksGallery from './WorksGallery.astro';
+import Steps from './Steps.astro';
+import Faq from './Faq.astro';
+import Order from './Order.astro';
+import Reviews from './Reviews.astro';
+import Footer from './Footer.astro';
+import CompareBar from './CompareBar.astro';
+
+interface Props {
+  price?: 'board' | 'tablo' | 'menu';
+}
+
+const { price = 'board' } = Astro.props;
+const PriceBlock = price === 'tablo' ? PricesTableau : price === 'menu' ? PricesMenu : Prices;
+---
+
+<Layout>
+  <CompareBar />
+  <Header />
+  <main id="main">
+    <Hero />
+    <PriceBlock />
+    <Services />
+    <Evacuate />
+    <Guarantees />
+    <Geography />
+    <Complex />
+    <WorksGallery />
+    <Steps />
+    <Faq />
+    <Order />
+    <Reviews />
+  </main>
+  <Footer />
+</Layout>

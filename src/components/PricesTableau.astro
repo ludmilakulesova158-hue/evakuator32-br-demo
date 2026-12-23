@@ -1,0 +1,34 @@
+---
+import { prices } from '../data/home';
+import PriceRest from './PriceRest.astro';
+
+const splitValue = (v: string) => {
+  const i = v.indexOf(' ');
+  return { from: v.slice(0, i), rest: v.slice(i + 1) };
+};
+---
+<section class="section" id="ceny">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Сколько стоит вызвать эвакуатор в Брянске</h2>
+      <p class="section__lead">Стоимость фиксируем до выезда: диспетчер называет цену по телефону, и она не меняется на месте. Подача по городу 15–20 минут, межгород — от 80 ₽/км.</p>
+    </div>
+
+    <div class="price-tablo">
+      <div class="price-tablo__grid">
+        {prices.map((row) => {
+          const v = splitValue(row.value);
+          return (
+            <div class="tariff">
+              <div class="tariff__val"><span class="tariff__from">{v.from}</span>{' '}{v.rest}</div>
+              <div class="tariff__name">{row.name}</div>
+              <p class="tariff__note">{row.note}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <PriceRest />
+  </div>
+</section>

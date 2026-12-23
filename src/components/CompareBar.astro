@@ -1,0 +1,17 @@
+---
+import { DEMO } from '../data/site';
+
+const path = Astro.url.pathname;
+const isTablo = path.includes('/ceny-a');
+const isMenu = path.includes('/ceny-b');
+const isBoard = !isTablo && !isMenu;
+---
+
+{DEMO && (
+  <nav class="compare-bar" aria-label="Сравнение блока цен (демо)">
+    <span class="compare-bar__label">Блок цен:</span>
+    <a class:list={[{ 'is-active': isBoard }]} href="/" aria-current={isBoard ? 'page' : undefined}>Как сейчас</a>
+    <a class:list={[{ 'is-active': isTablo }]} href="/ceny-a/" aria-current={isTablo ? 'page' : undefined}>Табло</a>
+    <a class:list={[{ 'is-active': isMenu }]} href="/ceny-b/" aria-current={isMenu ? 'page' : undefined}>Прайс-меню</a>
+  </nav>
+)}
