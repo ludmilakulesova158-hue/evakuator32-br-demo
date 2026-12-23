@@ -1,17 +1,29 @@
 ---
 import { DEMO } from '../data/site';
+import { PRICE_OPTIONS, GEO_OPTIONS, variantHref } from '../data/variants';
+import type { PriceVariant, GeoVariant } from '../data/variants';
 
-const path = Astro.url.pathname;
-const isTablo = path.includes('/ceny-a');
-const isMenu = path.includes('/ceny-b');
-const isBoard = !isTablo && !isMenu;
+interface Props {
+  price: PriceVariant;
+  geo: GeoVariant;
+}
+
+const { price, geo } = Astro.props;
 ---
 
 {DEMO && (
-  <nav class="compare-bar" aria-label="Сравнение блока цен (демо)">
-    <span class="compare-bar__label">Блок цен:</span>
-    <a class:list={[{ 'is-active': isBoard }]} href="/" aria-current={isBoard ? 'page' : undefined}>Как сейчас</a>
-    <a class:list={[{ 'is-active': isTablo }]} href="/ceny-a/" aria-current={isTablo ? 'page' : undefined}>Табло</a>
-    <a class:list={[{ 'is-active': isMenu }]} href="/ceny-b/" aria-current={isMenu ? 'page' : undefined}>Прайс-меню</a>
+  <nav class="compare-bar" aria-label="Сравнение вариантов блоков (демо)">
+    <div class="compare-bar__row">
+      <span class="compare-bar__label">Блок цен:</span>
+      {PRICE_OPTIONS.map((opt) => (
+        <a class:list={[{ 'is-active': opt.key === price }]} href={variantHref(opt.key, geo)} aria-current={opt.key === price ? 'page' : undefined}>{opt.label}</a>
+      ))}
+    </div>
+    <div class="compare-bar__row">
+      <span class="compare-bar__label">Брянск и область:</span>
+      {GEO_OPTIONS.map((opt) => (
+        <a class:list={[{ 'is-active': opt.key === geo }]} href={variantHref(price, opt.key)} aria-current={opt.key === geo ? 'page' : undefined}>{opt.label}</a>
+      ))}
+    </div>
   </nav>
 )}

@@ -9,6 +9,8 @@ import Services from './Services.astro';
 import Evacuate from './Evacuate.astro';
 import Guarantees from './Guarantees.astro';
 import Geography from './Geography.astro';
+import GeographyMap from './GeographyMap.astro';
+import GeographyGrid from './GeographyGrid.astro';
 import Complex from './Complex.astro';
 import WorksGallery from './WorksGallery.astro';
 import Steps from './Steps.astro';
@@ -17,17 +19,20 @@ import Order from './Order.astro';
 import Reviews from './Reviews.astro';
 import Footer from './Footer.astro';
 import CompareBar from './CompareBar.astro';
+import type { PriceVariant, GeoVariant } from '../data/variants';
 
 interface Props {
-  price?: 'board' | 'tablo' | 'menu';
+  price?: PriceVariant;
+  geo?: GeoVariant;
 }
 
-const { price = 'board' } = Astro.props;
+const { price = 'board', geo = 'board' } = Astro.props;
 const PriceBlock = price === 'tablo' ? PricesTableau : price === 'menu' ? PricesMenu : Prices;
+const GeoBlock = geo === 'map' ? GeographyMap : geo === 'grid' ? GeographyGrid : Geography;
 ---
 
 <Layout>
-  <CompareBar />
+  <CompareBar price={price} geo={geo} />
   <Header />
   <main id="main">
     <Hero />
@@ -35,7 +40,7 @@ const PriceBlock = price === 'tablo' ? PricesTableau : price === 'menu' ? Prices
     <Services />
     <Evacuate />
     <Guarantees />
-    <Geography />
+    <GeoBlock />
     <Complex />
     <WorksGallery />
     <Steps />

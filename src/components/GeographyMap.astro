@@ -1,0 +1,139 @@
+---
+import { districts, cities } from '../data/home';
+import Icon from './Icon.astro';
+
+const HUB = { x: 468, y: 191 };
+
+const DOTS: Record<string, { id: string; short: string; x: number; y: number }> = {
+  '/evakuator/klintsy/': { id: 'klintsy', short: 'Клинцы', x: 185, y: 276 },
+  '/evakuator/dyatkovo/': { id: 'dyatkovo', short: 'Дятьково', x: 464, y: 127 },
+  '/evakuator/novozybkov/': { id: 'novozybkov', short: 'Новозыбков', x: 144, y: 317 },
+  '/evakuator/karachev/': { id: 'karachev', short: 'Карачев', x: 551, y: 214 },
+  '/evakuator/zhukovka/': { id: 'zhukovka', short: 'Жуковка', x: 383, y: 132 },
+  '/evakuator/unecha/': { id: 'unecha', short: 'Унеча', x: 243, y: 260 },
+  '/evakuator/trubchevsk/': { id: 'trubchevsk', short: 'Трубчевск', x: 388, y: 308 },
+  '/evakuator/pochep/': { id: 'pochep', short: 'Почеп', x: 346, y: 246 },
+  '/evakuator/starodub/': { id: 'starodub', short: 'Стародуб', x: 254, y: 308 },
+  '/evakuator/sevsk/': { id: 'sevsk', short: 'Севск', x: 484, y: 385 },
+  '/evakuator/vygonichi/': { id: 'vygonichi', short: 'Выгоничи', x: 411, y: 216 },
+  '/evakuator/zhiryatino/': { id: 'zhiryatino', short: 'Жирятино', x: 382, y: 194 },
+};
+
+const OUTLINE =
+  'M226 65 L306 47 L406 56 L486 38 L559 100 L599 180 L592 251 L565 314 L539 376 L492 429 L419 483 L326 429 L246 403 L186 412 L93 385 L67 323 L100 243 L120 171 L160 109 Z';
+
+const mapDots = cities.map((c) => ({ ...DOTS[c.href], label: c.label, href: c.href }));
+---
+
+<section class="section geo-map-section" id="geo">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Работаем по всему Брянску и области</h2>
+      <p class="section__lead">Выезжаем в районы Брянска и города области. Называем цену до выезда и подаём машину в согласованный интервал.</p>
+    </div>
+
+    <div class="geo-map">
+      <div class="geo-map__canvas" aria-hidden="true">
+        <div class="geo-map__stage" data-geo-stage>
+          <svg class="geo-map__svg" viewBox="0 0 640 520" focusable="false">
+            <defs>
+              <pattern id="geoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path class="geo-map__grid-line" d="M 40 0 H 0 V 40" fill="none" />
+              </pattern>
+            </defs>
+            <rect width="640" height="520" fill="url(#geoGrid)" />
+            <path class="geo-map__outline" d={OUTLINE} />
+            <g class="geo-map__routes">
+              {mapDots.map((d) => (
+                <line class="geo-map__line" data-geo-line={d.id} x1={HUB.x} y1={HUB.y} x2={d.x} y2={d.y} />
+              ))}
+            </g>
+            <g class="geo-map__hub geo-map__group" data-geo-group="bryansk" data-x={HUB.x} data-y={HUB.y}>
+              <circle class="geo-map__hub-pulse" cx={HUB.x} cy={HUB.y} r="21" />
+              <circle class="geo-map__hub-ring" cx={HUB.x} cy={HUB.y} r="16" />
+              <circle class="geo-map__hub-core" cx={HUB.x} cy={HUB.y} r="7.5" />
+            </g>
+            <g class="geo-map__dots">
+              {mapDots.map((d) => (
+                <g class="geo-map__group" data-geo-group={d.id} data-x={d.x} data-y={d.y}>
+                  <circle class="geo-map__halo" cx={d.x} cy={d.y} r="17" />
+                  <circle class="geo-map__dot" cx={d.x} cy={d.y} r="5.5" />
+                </g>
+              ))}
+            </g>
+          </svg>
+          <div class="geo-map__tip" data-geo-tip hidden></div>
+        </div>
+      </div>
+
+      <div class="geo-map__lists">
+        <div class="geo-map__col">
+          <h3 class="geo__t">Районы Брянска</h3>
+          <ul class="geo-map__list">
+            {districts.map((d) => (
+              <li>
+                <a href={d.href} data-geo="bryansk" data-label="Брянск">
+                  <span>{d.label}</span>
+                  <Icon name="arrow" size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="geo-map__col">
+          <h3 class="geo__t">Города области</h3>
+          <ul class="geo-map__list geo-map__list--cities">
+            {mapDots.map((d) => (
+              <li>
+                <a href={d.href} data-geo={d.id} data-label={d.short}>
+                  <span>{d.label}</span>
+                  <Icon name="arrow" size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section__more">
+      <a class="more-link" href="/evakuator/">Все районы и города <Icon name="arrow" size={17} /></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.geo-map').forEach((root) => {
+    const tip = root.querySelector('[data-geo-tip]');
+    if (!tip) return;
+    const groups = [...root.querySelectorAll('[data-geo-group]')];
+    const lines = [...root.querySelectorAll('[data-geo-line]')];
+    const links = [...root.querySelectorAll('a[data-geo]')];
+
+    const clear = () => {
+      groups.forEach((g) => g.classList.remove('is-active'));
+      lines.forEach((l) => l.classList.remove('is-active'));
+      tip.hidden = true;
+    };
+
+    const show = (link) => {
+      const id = link.dataset.geo;
+      const group = groups.find((g) => g.dataset.geoGroup === id);
+      if (!group) return;
+      groups.forEach((g) => g.classList.toggle('is-active', g === group));
+      lines.forEach((l) => l.classList.toggle('is-active', l.dataset.geoLine === id));
+      tip.textContent = link.dataset.label || '';
+      tip.style.left = ((Number(group.dataset.x) / 640) * 100).toFixed(2) + '%';
+      tip.style.top = ((Number(group.dataset.y) / 520) * 100).toFixed(2) + '%';
+      tip.hidden = false;
+    };
+
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', () => show(link));
+      link.addEventListener('mouseleave', clear);
+      link.addEventListener('focus', () => show(link));
+      link.addEventListener('blur', clear);
+    });
+  });
+</script>

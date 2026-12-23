@@ -1,0 +1,36 @@
+---
+import { districts, cities } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section geo-grid-section" id="geo">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Работаем по всему Брянску и области</h2>
+      <p class="section__lead">Выезжаем в районы Брянска и города области. Называем цену до выезда и подаём машину в согласованный интервал.</p>
+    </div>
+
+    <h3 class="geo-grid__h">Районы Брянска</h3>
+    <div class="geo-grid geo-grid__districts">
+      {districts.map((d) => (
+        <a class="geo-cell geo-cell--district" href={d.href}>
+          <span class="geo-cell__name">{d.label}</span>
+          <Icon name="arrow" size={22} class="geo-cell__arrow" />
+        </a>
+      ))}
+    </div>
+
+    <h3 class="geo-grid__h geo-grid__h--cities">Города области</h3>
+    <div class="geo-grid geo-grid__cities">
+      {cities.map((c) => (
+        <a class="geo-cell" href={c.href}>
+          <span class="geo-cell__name">{c.label}</span>
+          <Icon name="arrow" size={18} class="geo-cell__arrow" />
+        </a>
+      ))}
+    </div>
+
+    <div class="section__more">
+      <a class="more-link" href="/evakuator/">Все районы и города <Icon name="arrow" size={17} /></a>
+    </div>
+  </div>
+</section>

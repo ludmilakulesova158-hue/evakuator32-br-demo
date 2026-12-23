@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
-import { DEMO, pageUrl, schemaBase, absAsset, siteMeta } from '../data/site';
+import { DEMO, schemaBase, absAsset, siteMeta } from '../data/site';
 import { ldTemplate } from '../data/schema';
 
 const base = import.meta.env.BASE_URL || '/';
+const canonical = Astro.url.href;
 const ld = ldTemplate.replaceAll('__SITE__', schemaBase);
 const ogImage = absAsset('/images/og.jpg');
 
@@ -26,7 +27,7 @@ const fontCss = `
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     )}
     <meta name="author" content={siteMeta.author} />
-    <link rel="canonical" href={pageUrl} />
+    <link rel="canonical" href={canonical} />
     {!DEMO && <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />}
     {!DEMO && <link rel="alternate" type="application/rss+xml" title="Блог — Эвакуатор в Брянске 24/7" href={`${schemaBase}/rss.xml`} />}
     <meta name="geo.region" content="RU-BRY" />
@@ -36,7 +37,7 @@ const fontCss = `
     <meta property="og:site_name" content={siteMeta.name} />
     <meta property="og:title" content={siteMeta.title} />
     <meta property="og:description" content={siteMeta.description} />
-    <meta property="og:url" content={pageUrl} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={siteMeta.ogAlt} />
     <meta property="og:locale" content="ru_RU" />
