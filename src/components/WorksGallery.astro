@@ -1,0 +1,38 @@
+---
+import { gallery } from '../data/gallery';
+---
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Фото наших работ</h2>
+      <p class="section__lead">Наш эвакуатор с платформой и лебёдкой: погрузка, фиксация и перевозка автомобилей по Брянску и области.</p>
+    </div>
+
+    <div class="gallery">
+      {gallery.map((item) => (
+        <a href={item.href} target="_blank" rel="noopener" aria-label={item.label} hidden={item.hidden}>
+          <picture>
+            <source type="image/webp" srcset={item.srcset} sizes="(max-width: 560px) 50vw, (max-width: 900px) 50vw, 380px" />
+            <img src={item.src} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async" />
+          </picture>
+        </a>
+      ))}
+    </div>
+
+    <div class="gallery-more">
+      <button class="btn btn--outline" type="button" data-gal-more>Показать ещё фото</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-gal-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const gal = sec.querySelector('.gallery');
+      if (gal) gal.querySelectorAll('a[hidden]').forEach((a) => a.removeAttribute('hidden'));
+      btn.parentElement?.remove();
+    });
+  });
+</script>

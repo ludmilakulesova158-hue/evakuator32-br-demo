@@ -1,0 +1,88 @@
+---
+import { contacts, reviews } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section" id="otzyvy">
+  <div class="container">
+    <div class="reviews__top">
+      <div class="section__head">
+        <h2 class="section__title">Отзывы клиентов</h2>
+        <p class="section__lead">Что говорят те, кого мы уже эвакуировали.</p>
+      </div>
+      <div class="reviews__ctrls">
+        <button class="slider-btn reviews__nav--prev" type="button" aria-label="Предыдущие отзывы">
+          <Icon name="arrow" size={20} class="flip-x" />
+        </button>
+        <button class="slider-btn reviews__nav--next" type="button" aria-label="Следующие отзывы">
+          <Icon name="arrow" size={20} />
+        </button>
+      </div>
+    </div>
+
+    <div class="reviews__body">
+      <div class="reviews-wrap">
+        <div class="reviews" data-reviews>
+          {reviews.map((r) => (
+            <figure class="review">
+              <div class="review__head">
+                <span class="review__ava" aria-hidden="true">{r.initials}</span>
+                <figcaption class="review__who">
+                  <b>{r.name}</b>
+                  <time datetime={r.date}>{r.dateLabel}</time>
+                </figcaption>
+              </div>
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5">
+                {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={18} />)}
+              </div>
+              <blockquote class="review__t">{r.text}</blockquote>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <aside class="reviews__widget">
+        <div class="reviews__widget-frame">
+          <iframe
+            src={contacts.yandexWidget}
+            title="Рейтинг и отзывы на Яндекс Картах"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <a class="reviews__widget-cta" href={contacts.yandexAddReview} target="_blank" rel="noopener noreferrer nofollow">
+          Оставить отзыв
+        </a>
+        <a class="reviews__widget-more" href={contacts.yandexReviews} target="_blank" rel="noopener noreferrer nofollow">
+          Больше отзывов на Яндекс&nbsp;Картах
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-reviews]').forEach((sc) => {
+    const wrap = sc.closest('section');
+    if (!wrap) return;
+    const prev = wrap.querySelector('.reviews__nav--prev');
+    const next = wrap.querySelector('.reviews__nav--next');
+    const step = () => {
+      const card = sc.querySelector('.review');
+      const gap = parseFloat(getComputedStyle(sc).columnGap || getComputedStyle(sc).gap) || 16;
+      return (card ? card.getBoundingClientRect().width : sc.clientWidth) + gap;
+    };
+    const update = () => {
+      const max = sc.scrollWidth - sc.clientWidth - 1;
+      if (prev) prev.disabled = sc.scrollLeft <= 0;
+      if (next) next.disabled = sc.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (next) next.addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
+    sc.addEventListener('scroll', update, { passive: true });
+    sc.addEventListener('scrollend', update);
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    requestAnimationFrame(update);
+    update();
+  });
+</script>

@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { contacts, heroFacts } from '../data/home';
+---
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="/images/opt/hero-v2-400.webp 400w, /images/opt/hero-v2-800.webp 800w, /images/opt/hero-v2-1200.webp 1200w"
+        sizes="100vw"
+      />
+      <img
+        src="/images/hero-v2.jpg"
+        alt="Эвакуатор с платформой и лебёдкой в Брянске"
+        width="1920"
+        height="1440"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <div class="hero__scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="container hero__layout">
+    <div class="hero__content">
+      <h1>Вызвать эвакуатор <span class="nb">в Брянске</span> <span class="nb">и области</span></h1>
+      <div class="hero__lead">
+        <p>Эвакуация автомобилей, мототехники <span class="nb">и техники</span> <span class="nb">до 3,5</span> тонн.</p>
+        <p>Платформа <span class="nb">с лебёдкой,</span> аккуратная погрузка <span class="nb">и фиксированная</span> цена, которую называем <span class="nb">до выезда.</span></p>
+      </div>
+      <ul class="hero__facts">
+        {heroFacts.map((fact) => (
+          <li>
+            <Icon name="check" size={17} />
+            <span>{fact}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href={`tel:${contacts.phone}`}>
+          <Icon name="phone" size={19} />
+          <span>Вызвать эвакуатор</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__ring" aria-hidden="true">
+      <span class="hero__ring-spin">
+        <svg class="hero__ring-svg" viewBox="0 0 132 132" focusable="false">
+          <defs>
+            <path id="heroRingPath" d="M66,66 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"></path>
+          </defs>
+          <text class="hero__ring-text">
+            <textPath href="#heroRingPath" startOffset="0" textLength="169.65" lengthAdjust="spacing">{'•\u00a0круглосуточно\u00a0'}</textPath>
+            <textPath href="#heroRingPath" startOffset="50%" textLength="169.65" lengthAdjust="spacing">{'•\u00a0круглосуточно\u00a0'}</textPath>
+          </text>
+        </svg>
+      </span>
+      <span class="hero__ring-center">24/7</span>
+    </div>
+  </div>
+</section>

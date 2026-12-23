@@ -1,0 +1,36 @@
+---
+import { services } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section section--soft" id="uslugi">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Услуги и цены</h2>
+      <p class="section__lead">Эвакуатор с лебёдкой оказывает целый ряд услуг, где ключевая задача лебёдки — безопасно затянуть автомобиль на платформу или вытянуть его из труднодоступного места.</p>
+    </div>
+
+    <div class="tiles">
+      {services.map((tile) => (
+        <a class="tile" href={tile.href}>
+          <span class="tile__media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${tile.opt}-400.webp 400w, ${tile.opt}-800.webp 800w`}
+                sizes={tile.sizes}
+              />
+              <img class="tile__img" src={tile.img} alt={tile.alt} width="800" height="500" loading="lazy" decoding="async" />
+            </picture>
+          </span>
+          <h3 class="tile__t">{tile.title}</h3>
+          <p class="tile__d">{tile.text}</p>
+          <span class="tile__more">Подробнее <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+
+    <div class="section__more">
+      <a class="more-link" href="/uslugi/">Все услуги и цены <Icon name="arrow" size={17} /></a>
+    </div>
+  </div>
+</section>

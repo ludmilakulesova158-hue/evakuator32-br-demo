@@ -1,0 +1,23 @@
+---
+import { features } from '../data/home';
+---
+<section class="section section--dark">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Гарантируем качественное обслуживание и безопасность перевозки</h2>
+    </div>
+
+    <div class="features">
+      {features.map((f) => (
+        <div class="feature">
+          <picture>
+            <source type="image/webp" srcset={`/images/icons/opt/${f.icon}-192.webp 192w`} sizes="44px" />
+            <img class="feature__ico" src={`/images/icons/${f.icon}.png`} alt="" width="256" height="256" loading="lazy" decoding="async" />
+          </picture>
+          <div class="feature__t">{f.title}</div>
+          <p class="feature__d">{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

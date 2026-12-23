@@ -1,0 +1,67 @@
+---
+import { contacts, footerServices } from '../data/home';
+import Icon from './Icon.astro';
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__cols">
+      <div class="footer__about">
+        <div class="footer__brand">
+          <span class="brand__mark">
+            <picture>
+              <source type="image/webp" srcset="/images/opt/logo-127.webp 127w" sizes="42px" />
+              <img class="brand__img" src="/images/logo.png" alt="" width="127" height="128" decoding="async" />
+            </picture>
+          </span>
+          <span>Эвакуатор 24/7</span>
+        </div>
+        <p class="footer__desc">Брянск и область. Круглосуточная эвакуация автомобилей, мототехники и техники до 3,5 тонн. Платформа с лебёдкой, фиксированная цена до выезда.</p>
+        <div class="footer__social-block">
+          <div class="footer__label">Мы в соцсетях</div>
+          <div class="footer__social">
+            <a class="footer__social-btn" href={contacts.vk} rel="nofollow noopener" target="_blank" aria-label="ВКонтакте">
+              <Icon name="vk" size={20} />
+              <span>ВКонтакте</span>
+            </a>
+            <a class="footer__social-btn" href={contacts.max} rel="nofollow noopener" target="_blank" aria-label="МАХ">
+              <Icon name="max" size={20} />
+              <span>МАХ</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__t">Услуги</div>
+        <ul class="footer__list footer__services">
+          {footerServices.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__t">Контакты</div>
+        <ul class="footer__list footer__contacts">
+          <li><a href={`tel:${contacts.phone}`}>{contacts.phoneLabel}</a></li>
+          <li>
+            <a href={`tel:${contacts.phoneCity}`}>{contacts.phoneCityLabel}</a>
+            <span class="footer__hint">городской</span>
+          </li>
+          <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+          <li>г. Брянск, ул. Фрунзе, 93</li>
+          <li>Круглосуточно, без выходных</li>
+        </ul>
+
+        <div class="footer__t footer__t--docs">Документы</div>
+        <ul class="footer__list">
+          <li><a href="/politika-konfidencialnosti/">Политика конфиденциальности</a></li>
+          <li><a href="/oferta/">Публичная оферта</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p>© 2026 Эвакуатор в Брянске 24/7. Информация на сайте не является публичной офертой.</p>
+      <p>Родина Кристина Анатольевна, ИНН 320800946609, г. Брянск, ул. Фрунзе, 93. Ivan-Ivan.32.32@yandex.ru.</p>
+    </div>
+  </div>
+</footer>

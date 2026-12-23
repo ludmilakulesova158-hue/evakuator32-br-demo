@@ -1,0 +1,93 @@
+---
+import { contacts, complexList, workGallery } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section section--soft">
+  <div class="container">
+    <div class="complex">
+      <div class="complex__head">
+        <h2 class="section__title">Выполним эвакуацию любой сложности</h2>
+      </div>
+
+      <div class="complex__body">
+        <p>Лебёдка безопасно затягивает автомобиль на платформу и вытягивает его из труднодоступного места: кювета, канавы, сугроба, ямы. Это нужно, когда машина не может заехать своим ходом — заблокированы колёса, не работает рулевое или трансмиссия, слишком низкий клиренс.</p>
+        <p>Работаем с легковыми авто, кроссоверами и внедорожниками, мотоциклами и квадроциклами, микроавтобусами и техникой до 3,5 тонн и длиной до 5 метров.</p>
+        <ul class="checklist">
+          {complexList.map((item) => (
+            <li><Icon name="check" size={17} /><span>{item}</span></li>
+          ))}
+        </ul>
+        <div class="complex__ctas">
+          <a class="btn btn--primary" href={`tel:${contacts.phone}`}>
+            <Icon name="phone" size={18} />
+            <span>Позвонить сейчас</span>
+          </a>
+          <a class="btn btn--outline btn--sm" href="/uslugi/izvlechenie-iz-kyuveta/">Извлечение из кювета</a>
+          <a class="btn btn--outline btn--sm" href="/uslugi/evakuaciya-s-parkinga/">Эвакуация с парковки и заборов</a>
+        </div>
+      </div>
+
+      <div class="complex__gal">
+        <div class="workgal-wrap" data-workgal-wrap>
+          <div class="workgal" data-workgal>
+            {workGallery.map((img) => (
+              <figure class="workgal__item">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset={`${img.opt}-400.webp 400w, ${img.opt}-800.webp 800w`}
+                    sizes="(max-width: 900px) 100vw, 560px"
+                  />
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.w}
+                    height={img.h}
+                    loading={img.eager ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+            ))}
+          </div>
+          <div class="workgal__ctrls">
+            <button class="slider-btn workgal__nav--prev" type="button" aria-label="Предыдущая работа">
+              <Icon name="arrow" size={20} class="flip-x" />
+            </button>
+            <button class="slider-btn workgal__nav--next" type="button" aria-label="Следующая работа">
+              <Icon name="arrow" size={20} />
+            </button>
+          </div>
+        </div>
+        <span class="label">Лебёдка и платформа</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-workgal]').forEach((sc) => {
+    const wrap = sc.closest('[data-workgal-wrap]');
+    if (!wrap) return;
+    const prev = wrap.querySelector('.workgal__nav--prev');
+    const next = wrap.querySelector('.workgal__nav--next');
+    const step = () => {
+      const item = sc.querySelector('.workgal__item');
+      const gap = parseFloat(getComputedStyle(sc).columnGap || getComputedStyle(sc).gap) || 16;
+      return (item ? item.getBoundingClientRect().width : sc.clientWidth) + gap;
+    };
+    const update = () => {
+      const max = sc.scrollWidth - sc.clientWidth - 1;
+      if (prev) prev.disabled = sc.scrollLeft <= 0;
+      if (next) next.disabled = sc.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (next) next.addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
+    sc.addEventListener('scroll', update, { passive: true });
+    sc.addEventListener('scrollend', update);
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    requestAnimationFrame(update);
+    update();
+  });
+</script>

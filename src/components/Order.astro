@@ -1,0 +1,125 @@
+---
+import { contacts, calcTypes } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section section--soft" id="order">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <h2 class="section__title">Нужен эвакуатор прямо сейчас?</h2>
+      <p class="section__lead">Позвоните — диспетчер подберёт машину и назовёт точную цену.</p>
+    </div>
+
+    <div class="order-ctas">
+      <a class="btn btn--primary btn--lg" href={`tel:${contacts.phone}`}>
+        <Icon name="phone" size={19} />
+        <span>Позвонить сейчас</span>
+      </a>
+      <a class="btn btn--dark btn--lg" href={contacts.max} rel="nofollow noopener" target="_blank" aria-label="МАХ">
+        <Icon name="max" size={20} />
+        <span>МАХ</span>
+      </a>
+    </div>
+
+    <div class="order-grid">
+      <div class="panel calc">
+        <h3>Калькулятор стоимости</h3>
+        <p class="panel__lead">Ориентир по цене. Точную стоимость диспетчер назовёт по телефону.</p>
+
+        <fieldset class="calc-types">
+          <legend>Тип транспорта</legend>
+          <div class="calc-types__grid">
+            {calcTypes.map((t, i) => (
+              <label class="calc-type">
+                <input type="radio" name="calc-type" value={t.value} checked={i === 0} />
+                <span>{t.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="calc-km">Расстояние: <b id="calc-km-out">10</b> км</label>
+          <input id="calc-km" type="range" min="1" max="200" value="10" step="1" />
+        </div>
+
+        <div class="calc__result">
+          <div class="calc__label">Предварительная стоимость</div>
+          <div class="calc__out" id="calc-out">3 000 ₽</div>
+          <p class="calc__note">Расчёт не является публичной офертой. Межгород считается по километражу: от 80 ₽/км.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel__title">Или оставьте заявку</h2>
+        <p class="panel__lead">Перезвоним в течение минуты.</p>
+
+        <form class="form" id="lead-form" novalidate>
+          <div class="field">
+            <label for="lf-name">Ваше имя</label>
+            <input id="lf-name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" />
+          </div>
+          <div class="field">
+            <label for="lf-contact">Телефон</label>
+            <input id="lf-contact" name="contact" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" />
+          </div>
+          <div class="field">
+            <label for="lf-message">Что случилось (необязательно)</label>
+            <textarea id="lf-message" name="message" rows="3" placeholder="Марка авто, адрес, что произошло"></textarea>
+          </div>
+          <input type="hidden" name="source" value="Главная — форма" />
+          <input type="hidden" name="page" value="" id="lf-page" />
+          <input class="form__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="form__consent">
+            <input type="checkbox" name="consent" required />
+            <span>Я согласен на обработку персональных данных в соответствии с <a href="/politika-konfidencialnosti/">политикой конфиденциальности</a>.</span>
+          </label>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Отправить заявку</button>
+          <p class="form__status" id="lf-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const types = [...document.querySelectorAll('input[name="calc-type"]')];
+    const km = document.getElementById('calc-km');
+    const out = document.getElementById('calc-out');
+    const kmOut = document.getElementById('calc-km-out');
+    if (!types.length || !km || !out) return;
+    const FREE_KM = 15;
+    const PER_KM = 80;
+    const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+    const calc = () => {
+      const checked = types.find((t) => t.checked) || types[0];
+      const base = Number(checked.value) || 3000;
+      const d = Number(km.value) || 0;
+      const extra = d > FREE_KM ? (d - FREE_KM) * PER_KM : 0;
+      out.textContent = fmt(base + extra);
+      if (kmOut) kmOut.textContent = String(d);
+      const fill = ((d - Number(km.min)) / (Number(km.max) - Number(km.min))) * 100;
+      km.style.setProperty('--fill', fill.toFixed(2) + '%');
+    };
+    types.forEach((t) => t.addEventListener('change', calc));
+    km.addEventListener('input', calc);
+    calc();
+  })();
+
+  (() => {
+    const form = document.getElementById('lead-form');
+    if (!form) return;
+    const status = document.getElementById('lf-status');
+    const page = document.getElementById('lf-page');
+    if (page) page.value = location.pathname + location.search;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (!status) return;
+      status.className = 'form__status form__status--ok';
+      status.textContent = 'Это демо-страница: заявка не отправлена. Позвоните нам: ' + document.body.dataset.phone;
+      form.reset();
+    });
+  })();
+</script>

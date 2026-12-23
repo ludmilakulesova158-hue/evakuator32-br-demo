@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+import { contacts, nav } from '../data/home';
+---
+<header class="topbar">
+  <div class="container topbar__row">
+    <a class="brand" href="/" aria-label="Эвакуатор 24/7 — на главную">
+      <span class="brand__mark">
+        <picture>
+          <source type="image/webp" srcset="/images/opt/logo-127.webp 127w" sizes="42px" />
+          <img class="brand__img" src="/images/logo.png" alt="" width="127" height="128" decoding="async" />
+        </picture>
+      </span>
+      <span class="brand__text">Эвакуатор 24/7<small>Брянск и область</small></span>
+    </a>
+
+    <nav class="topnav" aria-label="Основное меню">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="topbar__actions">
+      <a class="icon-btn topbar__max" href={contacts.max} rel="nofollow noopener" target="_blank" aria-label="Мы в MAX">
+        <Icon name="max" size={20} />
+      </a>
+      <a class="icon-btn topbar__phone" href={`tel:${contacts.phone}`} aria-label={`Позвонить ${contacts.phoneLabel}`}>
+        <Icon name="phone" size={19} />
+        <span class="topbar__phone-text">{contacts.phoneLabel}</span>
+      </a>
+      <a class="btn btn--primary topbar__cta" href="/#order">Заказать звонок</a>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="burger" size={22} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mobile-menu" hidden>
+  <div class="mmenu__head">
+    <span class="mmenu__title">Меню</span>
+    <button class="icon-btn mmenu__close" type="button" id="mmenu-close" aria-label="Закрыть меню">
+      <Icon name="close" size={22} />
+    </button>
+  </div>
+  <nav class="mmenu__nav" aria-label="Мобильное меню">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <div class="mmenu__actions">
+    <a class="btn btn--primary btn--block" href={`tel:${contacts.phone}`}>
+      <Icon name="phone" size={18} />
+      <span>{contacts.phoneLabel}</span>
+    </a>
+    <a class="btn mmenu__city" href={`tel:${contacts.phoneCity}`}>
+      <Icon name="phone" size={18} />
+      <span>{contacts.phoneCityLabel}</span>
+      <small>городской</small>
+    </a>
+    <a class="btn mmenu__max" href={contacts.max} rel="nofollow noopener" target="_blank">
+      <Icon name="max" size={20} />
+      <span>МАХ</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobile-menu');
+    const closeBtn = document.getElementById('mmenu-close');
+    if (!burger || !menu) return;
+
+    const open = () => {
+      menu.hidden = false;
+      burger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+      const first = menu.querySelector('a, button');
+      if (first) first.focus();
+    };
+    const shut = (focusBack = true) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+      if (focusBack) burger.focus();
+    };
+
+    burger.addEventListener('click', () => (menu.hidden ? open() : shut()));
+    if (closeBtn) closeBtn.addEventListener('click', () => shut());
+    menu.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t === menu) shut();
+      else if (t.closest && t.closest('a')) shut(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') shut();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1080) shut(false);
+    });
+  });
+</script>

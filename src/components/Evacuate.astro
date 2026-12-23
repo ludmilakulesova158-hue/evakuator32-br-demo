@@ -1,0 +1,26 @@
+---
+import { techItems } from '../data/home';
+import Icon from './Icon.astro';
+---
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Что эвакуируем</h2>
+      <p class="section__lead">Стоимость зависит от типа транспорта и расстояния. Точную цену назовём по телефону до выезда.</p>
+    </div>
+
+    <div class="tech-grid">
+      {techItems.map((item) => (
+        <a class="tech" href={item.href}>
+          <h3 class="tech__t">{item.title}</h3>
+          <Icon name="arrow" size={20} class="tech__arrow" />
+          <img class="tech__img" src={item.img} alt="" width="640" height="400" loading="lazy" decoding="async" />
+        </a>
+      ))}
+    </div>
+
+    <div class="section__more">
+      <a class="more-link" href="/uslugi/">Все услуги и цены <Icon name="arrow" size={17} /></a>
+    </div>
+  </div>
+</section>
