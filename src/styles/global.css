@@ -1182,7 +1182,7 @@ body.menu-open {
 .menu-item__val {
   display: block;
   color: var(--red);
-  font-size: clamp(22px, 2.31vw, 34px);
+  font-size: clamp(20px, 2.03vw, 27px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1264,10 +1264,6 @@ body.menu-open {
     margin-bottom: 12px;
   }
 
-  .menu-item__val {
-    font-size: 27px;
-  }
-
   .menu-item__from {
     font-size: 12.5px;
   }
@@ -1275,12 +1271,6 @@ body.menu-open {
   .menu-item__name {
     margin-top: 10px;
     font-size: 17.5px;
-  }
-}
-
-@media (max-width: 359px) {
-  .menu-item__val {
-    font-size: 24px;
   }
 }
 
@@ -1508,6 +1498,7 @@ body.menu-open {
     font-size: 20px;
   }
 
+  .menu-item__val,
   .suv__price,
   .suv--dark .suv__price {
     font-size: 19px;
